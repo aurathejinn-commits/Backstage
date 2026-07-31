@@ -1,0 +1,39 @@
+# Backstage config.toml.example
+#
+# Copy this to config.toml and fill in your values.
+# config.toml is gitignored — safe to put real values in it.
+# This file IS committed — keep example values only, no real passwords.
+
+[shock_button]
+# Maximum intensity the viewer can choose (1–100 %).
+# Keep this low for first-time streamers. 30 is a reasonable starting point.
+max_intensity = 30
+
+# Shock duration in milliseconds (1000 ms = 1 second).
+# PiShock caps at 15 000 ms. 3000–5000 is a good on-stream default.
+duration = 5000
+
+# How many seconds before an unanswered shock button link auto-expires.
+# 0 = no timeout (stays armed until manually cancelled).
+timeout = 120
+
+# Text shown on the viewer's shock button page.
+label = "Shock Button"
+
+# Image shown on the viewer page. Path is relative to the server's /static/ dir.
+# Set to empty string "" to disable the image.
+image_url = "/static/streamer.png"
+
+[obs]
+# OBS WebSocket v5 connection details.
+# Enable in OBS: Tools → WebSocket Server Settings → check Enable, set a password.
+host     = "localhost"
+port     = 4455
+password = "change_me"
+
+# Scene and source names that Backstage will show/hide.
+# Must match exactly what's shown in OBS (case-sensitive).
+scene          = "Main"
+armed_source   = "Shock Armed"
+claimed_source = "Shock Claimed"
+shock_source   = "Shock Alert"
